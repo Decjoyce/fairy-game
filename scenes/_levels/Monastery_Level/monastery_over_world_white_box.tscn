@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cfan2ej3k3ypg" path="res://assets/_dev/Blender_Whitebox/Whitebox Monastery Level.glb" id="1_d05c4"]
 [ext_resource type="PackedScene" uid="uid://bq86osdembn58" path="res://scenes/_player/_player_test.tscn" id="1_vn51b"]
+[ext_resource type="PackedScene" uid="uid://oj37a4x35cx2" path="res://scenes/_levels/Monastery_Level/oratory_level.tscn" id="3_3p84m"]
+[ext_resource type="PackedScene" uid="uid://51vi84n24qn8" path="res://scenes/_levels/Monastery_Level/beehive_cell_level.tscn" id="3_skhct"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d05c4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -178,3 +180,11 @@ transform = Transform3D(-4.3711367e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711367e-08, 4.
 text = "Bog land"
 
 [node name="Elevation_Test" type="Node3D" parent="." unique_id=1667120382]
+
+[node name="Levels" type="Node3D" parent="." unique_id=2064028375]
+
+[node name="Beehive_Cell_Level" parent="Levels" unique_id=1357569244 instance=ExtResource("3_skhct")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, 4)
+
+[node name="Oratory_Level" parent="Levels" unique_id=445259293 instance=ExtResource("3_3p84m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -37, 0, 1)

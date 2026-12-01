@@ -1,3 +1,400 @@
 [gd_scene format=3 uid="uid://51vi84n24qn8"]
 
+[ext_resource type="MeshLibrary" uid="uid://bu208a8l5866i" path="res://scenes/_levels/_palettes/cairn/meshlibrary_cairn.tres" id="1_dw1p4"]
+[ext_resource type="Script" uid="uid://bul4myvyhnpjc" path="res://scripts/saving/uid_generator.gd" id="2_bpj2f"]
+[ext_resource type="PackedScene" uid="uid://ije1mmh1wcad" path="res://scenes/interactions/interactables/items/all_items/torch/torch_mounted.tscn" id="3_1frok"]
+[ext_resource type="PackedScene" uid="uid://qu5rxgbydmet" path="res://scenes/interactions/_triggers/button/button.tscn" id="3_x18iq"]
+[ext_resource type="PackedScene" uid="uid://csot2mi7746ll" path="res://scenes/interactions/_triggers/pressure_plate/pressure_plate.tscn" id="4_ye2mf"]
+[ext_resource type="PackedScene" uid="uid://c8cao0ywqamsf" path="res://scenes/interactions/ReusableStones/stonepile_no_pile_reusable_stones.tscn" id="5_tr7y0"]
+[ext_resource type="PackedScene" uid="uid://dt13fur6twjep" path="res://scenes/interactions/_receivers/gate/gate.tscn" id="6_rvu4x"]
+[ext_resource type="PackedScene" uid="uid://dnorxmo52wwjn" path="res://scenes/interactions/_receivers/gate/stone_gate.tscn" id="7_ye2mf"]
+[ext_resource type="PackedScene" uid="uid://dqh8lru4mt2ap" path="res://scenes/interactions/interactables/items/all_items/breakables/item_urn.tscn" id="8_rvu4x"]
+[ext_resource type="PackedScene" uid="uid://cruv8v8wh8l06" path="res://scenes/interactions/_special/saving_stone/saving_stone.tscn" id="9_tr7y0"]
+[ext_resource type="PackedScene" uid="uid://ck1b6l8s7xnxi" path="res://scenes/interactions/_triggers/lever/lever.tscn" id="10_5navm"]
+[ext_resource type="PackedScene" uid="uid://bmiljk53ks7e7" path="res://scenes/interactions/_receivers/wip_spike_trap/spike_trap_floor.tscn" id="11_4xans"]
+[ext_resource type="PackedScene" uid="uid://dcbfb4frwgj7c" path="res://scenes/interactions/_triggers/chain/chain.tscn" id="11_rw3ig"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dw1p4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bpj2f"]
+size = Vector3(3, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pm5s"]
+albedo_color = Color(0.40960324, 0.40960327, 0.40960324, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1frok"]
+material = SubResource("StandardMaterial3D_2pm5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_havm2"]
+albedo_color = Color(0.3505784, 0.65237767, 0.94113475, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_75fv3"]
+material = SubResource("StandardMaterial3D_havm2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwipc"]
+albedo_color = Color(0.6217962, 0.51562893, 0.36925668, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_75fv3"]
+material = SubResource("StandardMaterial3D_pwipc")
+size = Vector3(1, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4n8n6"]
+size = Vector3(1, 1.5008545, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_havm2"]
+size = Vector3(1.6, 2.3, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2pm5s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s1nx1"]
+albedo_color = Color(0.42411178, 0.26444897, 0.051594645, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xans"]
+material = SubResource("StandardMaterial3D_s1nx1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a25eu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a25eu"]
+albedo_color = Color(0.17823553, 0.62880415, 0.62003744, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4n8n6"]
+material = SubResource("StandardMaterial3D_a25eu")
+radius = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_4n8n6"]
+radial_segments = 4
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_baqq5"]
+albedo_color = Color(0.38244724, 0.4950899, 0.96162456, 1)
+
 [node name="Beehive_Cell_Level" type="Node3D" unique_id=1357569244]
+
+[node name="UID_Generator" type="Node" parent="." unique_id=1380852092]
+script = ExtResource("2_bpj2f")
+metadata/_custom_type_script = "uid://bul4myvyhnpjc"
+
+[node name="GridMap" type="GridMap" parent="." unique_id=2025156509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.03, 0)
+mesh_library = ExtResource("1_dw1p4")
+data = {
+"cells": PackedInt32Array(0, 65535, 1441814, 0, 65523, 655382, 0, 65524, 18, 0, 65525, 18, 0, 65534, 18, 0, 65533, 18, 0, 65532, 18, 0, 65531, 18, 0, 65526, 18, 0, 65527, 18, 0, 65530, 18, 0, 65528, 18, 1, 65523, 1441810, 2, 65523, 1441810, 3, 65523, 1441810, 4, 65523, 1441810, 5, 65523, 1441810, 6, 65523, 1441810, 7, 65523, 1441810, 8, 65523, 1441810, 9, 65523, 1441810, 10, 65523, 1441810, 11, 65523, 1441810, 12, 65523, 1048598, 12, 65535, 22, 11, 65535, 1441815, 10, 65535, 1441815, 9, 65535, 1441815, 8, 65535, 1441815, 7, 65535, 1441815, 5, 65535, 1441815, 4, 65535, 1441815, 3, 65535, 1441815, 2, 65535, 1441815, 1, 65535, 1441815, 12, 65534, 23, 12, 65533, 23, 12, 65532, 23, 12, 65531, 23, 12, 65530, 23, 12, 65529, 23, 12, 65528, 23, 12, 65527, 23, 12, 65526, 23, 12, 65525, 23, 12, 65524, 23, 1, 65524, 1441809, 2, 65524, 1441810, 3, 65524, 1441810, 4, 65524, 655377, 5, 65524, 16, 6, 65524, 16, 7, 65524, 16, 8, 65524, 1441809, 9, 65524, 1441810, 10, 65524, 1441810, 11, 65524, 655377, 11, 65525, 655378, 11, 65526, 655378, 10, 65525, 16, 9, 65525, 16, 8, 65525, 655376, 7, 65525, 16, 6, 65525, 16, 5, 65525, 16, 4, 65525, 1441810, 3, 65525, 1441811, 2, 65525, 16, 1, 65525, 1441812, 1, 65526, 18, 2, 65526, 16, 3, 65526, 16, 4, 65526, 655378, 5, 65526, 16, 6, 65526, 16, 7, 65526, 16, 8, 65526, 18, 9, 65526, 16, 10, 65526, 16, 11, 65527, 1048596, 10, 65527, 1048594, 9, 65527, 1048594, 8, 65527, 18, 7, 65527, 16, 6, 65527, 16, 5, 65527, 16, 4, 65527, 655378, 3, 65527, 1048601, 2, 65527, 1048595, 1, 65527, 17, 1, 65528, 16, 1, 65529, 16, 2, 65529, 16, 2, 65528, 16, 3, 65528, 16, 4, 65528, 16, 5, 65528, 16, 6, 65528, 16, 7, 65528, 16, 8, 65528, 16, 9, 65528, 16, 10, 65528, 16, 11, 65528, 16, 9, 65529, 16, 8, 65529, 16, 7, 65529, 16, 6, 65529, 16, 5, 65529, 16, 4, 65529, 16, 3, 65529, 16, 10, 65529, 16, 11, 65529, 16, 11, 65530, 16, 11, 65531, 1048596, 10, 65530, 16, 9, 65530, 16, 8, 65530, 16, 7, 65530, 16, 6, 65530, 16, 5, 65530, 16, 4, 65530, 16, 3, 65530, 16, 2, 65530, 16, 1, 65530, 16, 1, 65531, 1441809, 2, 65531, 655376, 3, 65531, 1441810, 4, 65531, 655378, 5, 65531, 16, 6, 65531, 16, 7, 65531, 16, 8, 65531, 18, 9, 65531, 1441810, 10, 65531, 1441810, 11, 65532, 1048596, 10, 65532, 16, 9, 65532, 16, 8, 65532, 18, 7, 65532, 16, 6, 65532, 16, 5, 65532, 16, 4, 65532, 655378, 3, 65532, 16, 2, 65532, 16, 1, 65532, 18, 1, 65533, 20, 2, 65533, 16, 3, 65533, 16, 10, 65533, 16, 9, 65533, 16, 8, 65533, 18, 7, 65533, 16, 6, 65533, 16, 5, 65533, 16, 4, 65533, 655378, 11, 65533, 1048596, 11, 65534, 1048593, 10, 65534, 1048594, 9, 65534, 1048592, 8, 65534, 17, 7, 65534, 16, 6, 65534, 16, 5, 65534, 16, 4, 65534, 1048596, 3, 65534, 1048594, 2, 65534, 1048594, 1, 65534, 17, 6, 65535, 1048592, 0, 65529, 1048592)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Cell_one" type="Node3D" parent="." unique_id=1808530019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="Temp_OilLamp_Visual" type="Node3D" parent="Cell_one" unique_id=981708630]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -3, 0.3, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_one/Temp_OilLamp_Visual" unique_id=1529542809]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
+mesh = SubResource("SphereMesh_dw1p4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_one/Temp_OilLamp_Visual" unique_id=751974528]
+transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
+mesh = SubResource("BoxMesh_bpj2f")
+
+[node name="Temp_Projector" type="Node3D" parent="Cell_one" unique_id=516652950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_one/Temp_Projector" unique_id=711248813]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_1frok")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_one/Temp_Projector" unique_id=1755773682]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_75fv3")
+
+[node name="Temp_BurnableDoor" type="Node3D" parent="Cell_one" unique_id=103246980]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.8144, 0, 0, 0, 0.216, -1, 0.8999996, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_one/Temp_BurnableDoor" unique_id=1897138965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 0.19999695)
+mesh = SubResource("BoxMesh_75fv3")
+
+[node name="Pressure_Plate_Part_1" type="Node3D" parent="Cell_one" unique_id=429282058]
+
+[node name="Button" parent="Cell_one/Pressure_Plate_Part_1" unique_id=1164325605 instance=ExtResource("3_x18iq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6999998, 1, 3)
+
+[node name="PressurePlate_Part_1" parent="Cell_one/Pressure_Plate_Part_1" unique_id=790035545 instance=ExtResource("4_ye2mf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Cell_one/Pressure_Plate_Part_1" unique_id=1148900275 instance=ExtResource("5_tr7y0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1, 0, 3)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cell_one/Pressure_Plate_Part_1/Stonepile_NoPile_ReusableStones" unique_id=692849292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9999995, 0.75042725, 6.0000005)
+shape = SubResource("BoxShape3D_4n8n6")
+
+[node name="Gate" parent="Cell_one/Pressure_Plate_Part_1" unique_id=2077487765 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 3)
+
+[node name="Gate2" parent="Cell_one/Pressure_Plate_Part_1" unique_id=1838235809 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="Pressure_Plate_Part_2" type="Node3D" parent="Cell_one" unique_id=1317417210]
+
+[node name="PressurePlate" parent="Cell_one/Pressure_Plate_Part_2" unique_id=259270122 instance=ExtResource("4_ye2mf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+
+[node name="Reveal Gate" parent="Cell_one/Pressure_Plate_Part_2" unique_id=1826013447 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, 3, 0, -4)
+
+[node name="Reveal Gate2" parent="Cell_one/Pressure_Plate_Part_2" unique_id=2048526784 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(-0.615, 0, 5.3765007e-08, 0, 0.615, 0, -5.3765007e-08, 0, -0.615, 3, 0, -10)
+
+[node name="Cell_Two" type="Node3D" parent="." unique_id=368674207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -20)
+
+[node name="Temp_Projector2" type="Node3D" parent="Cell_Two" unique_id=1318338004]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Two/Temp_Projector2" unique_id=1599170738]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_1frok")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_Two/Temp_Projector2" unique_id=1799343137]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_75fv3")
+
+[node name="Reveal Gate_Cell_Two" parent="Cell_Two" unique_id=232142193 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(-2.6882503e-08, 0, -0.615, 0, 0.615, 0, 0.615, 0, -2.6882503e-08, 4, 0, -1)
+
+[node name="Reveal Gate_Cell_Two2" parent="Cell_Two" unique_id=185854841 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(8.064751e-08, 0, 0.615, 0, 0.615, 0, -0.615, 0, 8.064751e-08, 9.900001, 0, -1)
+
+[node name="Urn" parent="Cell_Two" unique_id=1376443271 instance=ExtResource("8_rvu4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, 3)
+
+[node name="Temp_BurnableDoor2" type="Node3D" parent="Cell_Two" unique_id=1773033489]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.8144, 0, 0, 0, 0.216, 3, 0.8999996, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Two/Temp_BurnableDoor2" unique_id=1011058247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 0.19999695)
+mesh = SubResource("BoxMesh_75fv3")
+
+[node name="Temp_BurnableDoor3" type="Node3D" parent="Cell_Two" unique_id=450197232]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.8144, 0, 0, 0, 0.216, -3, 0.8999996, 2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Two/Temp_BurnableDoor3" unique_id=342254533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 0.19999695)
+mesh = SubResource("BoxMesh_75fv3")
+
+[node name="Temp_BurnableDoor4" type="Node3D" parent="Cell_Two" unique_id=666151482]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.8144, 0, 0, 0, 0.216, -1, 0.8999996, -2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Two/Temp_BurnableDoor4" unique_id=1427383805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 0.19999695)
+mesh = SubResource("BoxMesh_75fv3")
+
+[node name="Button_Gate" parent="Cell_Two" unique_id=543080592 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -1)
+
+[node name="Button_Chain_Cell_Two" parent="Cell_Two" unique_id=691524357 instance=ExtResource("11_rw3ig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -1)
+
+[node name="Button_Cell_Two" parent="Cell_Two" unique_id=1482817944 instance=ExtResource("3_x18iq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.7, 1, -1)
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Cell_Two" unique_id=1060250265 instance=ExtResource("5_tr7y0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3, 0, -3)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cell_Two/Stonepile_NoPile_ReusableStones" unique_id=1468129056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10000038, 0.65, 0)
+shape = SubResource("BoxShape3D_havm2")
+
+[node name="Cell_Three" type="Node3D" parent="." unique_id=272920478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -20)
+
+[node name="Reveal Gate_Cell_Three" parent="Cell_Three" unique_id=57190813 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(-0.615, 0, 5.3765007e-08, 0, 0.615, 0, -5.3765007e-08, 0, -0.615, -3, 0, 4)
+
+[node name="Reveal Gate_Cell_Three2" parent="Cell_Three" unique_id=1744286454 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(0.615, 0, -1.0753001e-07, 0, 0.615, 0, 1.0753001e-07, 0, 0.615, -3, 0, 10)
+
+[node name="Gate_Button" parent="Cell_Three" unique_id=1244894024 instance=ExtResource("3_x18iq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1.8999996)
+
+[node name="Shadow_Puzzle_Gate" parent="Cell_Three" unique_id=369649197 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(8.064751e-08, 0, 0.615, 0, 0.615, 0, -0.615, 0, 8.064751e-08, 1.9000015, 0, -1)
+
+[node name="Lever" parent="Cell_Three" unique_id=1692381032 instance=ExtResource("10_5navm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.7999992, 1, -2.7999992)
+
+[node name="Temp_Projector3" type="Node3D" parent="Cell_Three" unique_id=1782121674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Three/Temp_Projector3" unique_id=572710706]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_1frok")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_Three/Temp_Projector3" unique_id=1803650942]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_75fv3")
+
+[node name="SpikeTrap" parent="Cell_Three" unique_id=1388700218 instance=ExtResource("11_4xans")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3, 0, 1)
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Cell_Three" unique_id=805292405 instance=ExtResource("5_tr7y0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1, 0, -3)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cell_Three/Stonepile_NoPile_ReusableStones" unique_id=636197110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_2pm5s")
+
+[node name="Shadow_Puzzle_Item_Gate" parent="Cell_Three" unique_id=1806541176 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 3)
+
+[node name="Temp_Shadow_Puzzle_Stand" type="Node3D" parent="Cell_Three" unique_id=1703511085]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1, 0, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Three/Temp_Shadow_Puzzle_Stand" unique_id=1064180860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49999997, 0)
+mesh = SubResource("BoxMesh_4xans")
+
+[node name="Cell_Four" type="Node3D" parent="." unique_id=963048221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20, 0, -10)
+
+[node name="Reveal Gate_Cell_Four" parent="Cell_Four" unique_id=1818628363 instance=ExtResource("7_ye2mf")]
+transform = Transform3D(1.8817752e-07, 0, 0.615, 0, 0.615, 0, -0.615, 0, 1.8817752e-07, -8, 0, -1)
+
+[node name="Temp_BurnableDoor2" type="Node3D" parent="Cell_Four" unique_id=1807635100]
+transform = Transform3D(-1.9, 0, 1.888332e-08, 0, 1.8144, 0, -1.6610328e-07, 0, -0.216, -7, 0.8999996, 3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Four/Temp_BurnableDoor2" unique_id=1404846297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9999939, 0, 0, 4.829628)
+mesh = SubResource("BoxMesh_75fv3")
+
+[node name="Temp_Projector4" type="Node3D" parent="Cell_Four" unique_id=1738779340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Four/Temp_Projector4" unique_id=1845404400]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_1frok")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_Four/Temp_Projector4" unique_id=1924928688]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_75fv3")
+
+[node name="Temp_Projector5" type="Node3D" parent="Cell_Four" unique_id=553956908]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 1, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cell_Four/Temp_Projector5" unique_id=136871669]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_1frok")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cell_Four/Temp_Projector5" unique_id=576418534]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_75fv3")
+
+[node name="Moving_Projector_PP" parent="Cell_Four" unique_id=2077658971 instance=ExtResource("4_ye2mf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, 0, -3)
+
+[node name="Second_Gate" parent="Cell_Four" unique_id=384099834 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.9, 0, 3)
+
+[node name="Chain" parent="Cell_Four" unique_id=1765680305 instance=ExtResource("11_rw3ig")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7, 1, -3)
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Cell_Four" unique_id=1490976581 instance=ExtResource("5_tr7y0")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -5, 0, 3)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cell_Four/Stonepile_NoPile_ReusableStones" unique_id=66306127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_a25eu")
+
+[node name="First_Gate" parent="Cell_Four" unique_id=1089193018 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1, 0, 2)
+
+[node name="First_PressurePlate" parent="Cell_Four" unique_id=25116860 instance=ExtResource("4_ye2mf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 1)
+
+[node name="Third_Gate_Button" parent="Cell_Four" unique_id=669338697 instance=ExtResource("3_x18iq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 3.7000008)
+
+[node name="Third_gate" parent="Cell_Four" unique_id=1349255273 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5, 0, 2)
+
+[node name="Lever" parent="Cell_Four" unique_id=1840584299 instance=ExtResource("10_5navm")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3, 1, 3.7999992)
+
+[node name="Gate_Four" parent="Cell_Four" unique_id=1813433328 instance=ExtResource("6_rvu4x")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3, 0, 2)
+
+[node name="Light_Directions" type="Node3D" parent="." unique_id=1571196221]
+
+[node name="Light_Direction_Arrow_Cell_1" type="Node3D" parent="Light_Directions" unique_id=616013476]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9, 1, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Light_Directions/Light_Direction_Arrow_Cell_1" unique_id=474478614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4n8n6")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Light_Directions/Light_Direction_Arrow_Cell_1" unique_id=1695673067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("SphereMesh_4n8n6")
+material = SubResource("StandardMaterial3D_baqq5")
+
+[node name="Light_Direction_Arrow_Cell_2" type="Node3D" parent="Light_Directions" unique_id=746193143]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 10, 1, -21)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Light_Directions/Light_Direction_Arrow_Cell_2" unique_id=574273493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4n8n6")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Light_Directions/Light_Direction_Arrow_Cell_2" unique_id=12018504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("SphereMesh_4n8n6")
+material = SubResource("StandardMaterial3D_baqq5")
+
+[node name="Light_Direction_Arrow_Cell_3" type="Node3D" parent="Light_Directions" unique_id=1644909811]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 17, 1, -20)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Light_Directions/Light_Direction_Arrow_Cell_3" unique_id=1754792857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4n8n6")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Light_Directions/Light_Direction_Arrow_Cell_3" unique_id=1127976554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("SphereMesh_4n8n6")
+material = SubResource("StandardMaterial3D_baqq5")
+
+[node name="Light_Direction_Arrow_Cell_4" type="Node3D" parent="Light_Directions" unique_id=1803057352]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 19, 1, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Light_Directions/Light_Direction_Arrow_Cell_4" unique_id=504819970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4n8n6")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Light_Directions/Light_Direction_Arrow_Cell_4" unique_id=1661124837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("SphereMesh_4n8n6")
+material = SubResource("StandardMaterial3D_baqq5")
+
+[node name="Torches" type="Node3D" parent="." unique_id=809668638]
+
+[node name="Torch_Mounted" parent="Torches" unique_id=1479203938 instance=ExtResource("3_1frok")]
+transform = Transform3D(-3.7855173e-08, 2.1855694e-08, -1, 0.5, 0.8660254, 0, 0.8660254, -0.5, -4.371139e-08, 3.6, 1.3, -10.099999)
+
+[node name="SavingStone" parent="." unique_id=452927148 instance=ExtResource("9_tr7y0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13, 0, -13)
+
+[node name="Torch_Mounted" parent="." unique_id=1552814905 instance=ExtResource("3_1frok")]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 23.7, 1, -9)
+
+[connection signal="on_activated" from="Cell_one/Pressure_Plate_Part_1/Button" to="Cell_one/Pressure_Plate_Part_1/Gate2" method="open_gate"]
+[connection signal="on_change" from="Cell_one/Pressure_Plate_Part_1/PressurePlate_Part_1" to="Cell_one/Pressure_Plate_Part_1/Gate" method="open_gate"]
+[connection signal="on_change" from="Cell_one/Pressure_Plate_Part_2/PressurePlate" to="Cell_one/Pressure_Plate_Part_2/Reveal Gate" method="open_gate"]
+[connection signal="on_change" from="Cell_one/Pressure_Plate_Part_2/PressurePlate" to="Cell_one/Pressure_Plate_Part_2/Reveal Gate2" method="open_gate"]
+[connection signal="on_change" from="Cell_Two/Button_Chain_Cell_Two" to="Cell_Two/Button_Gate" method="open_gate"]
+[connection signal="on_activated" from="Cell_Two/Button_Cell_Two" to="Cell_Two/Reveal Gate_Cell_Two" method="open_gate"]
+[connection signal="on_activated" from="Cell_Two/Button_Cell_Two" to="Cell_Two/Reveal Gate_Cell_Two2" method="open_gate"]
+[connection signal="on_activated" from="Cell_Three/Gate_Button" to="Cell_Three/Shadow_Puzzle_Item_Gate" method="open_gate"]
+[connection signal="on_change" from="Cell_Four/Moving_Projector_PP" to="Cell_Four/Gate_Four" method="open_gate"]
+[connection signal="on_change" from="Cell_Four/Chain" to="Cell_Four/Second_Gate" method="open_gate"]
+[connection signal="on_activated" from="Cell_Four/First_PressurePlate" to="Cell_Four/First_Gate" method="open_gate"]
+[connection signal="on_activated" from="Cell_Four/Third_Gate_Button" to="Cell_Four/Third_gate" method="open_gate"]
+[connection signal="on_change" from="Cell_Four/Lever" to="Cell_Four/Reveal Gate_Cell_Four" method="open_gate"]
