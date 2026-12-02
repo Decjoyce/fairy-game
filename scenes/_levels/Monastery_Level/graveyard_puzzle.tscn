@@ -1,3 +1,268 @@
 [gd_scene format=3 uid="uid://dhhydy85jcqtg"]
 
+[ext_resource type="MeshLibrary" uid="uid://bu208a8l5866i" path="res://scenes/_levels/_palettes/cairn/meshlibrary_cairn.tres" id="1_anilb"]
+[ext_resource type="Script" uid="uid://bul4myvyhnpjc" path="res://scripts/saving/uid_generator.gd" id="2_0svg5"]
+[ext_resource type="PackedScene" uid="uid://bm62kimh3kwhr" path="res://scenes/interactions/_receivers/bridge/bridge_small.tscn" id="3_06143"]
+[ext_resource type="PackedScene" uid="uid://d2ict3hg28spx" path="res://scenes/_levels/_palettes/cairn/props/cairn_fake_wall.tscn" id="4_whw05"]
+[ext_resource type="PackedScene" uid="uid://dt13fur6twjep" path="res://scenes/interactions/_receivers/gate/gate.tscn" id="5_g4cb4"]
+[ext_resource type="PackedScene" uid="uid://csot2mi7746ll" path="res://scenes/interactions/_triggers/pressure_plate/pressure_plate.tscn" id="6_jwno4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_havm2"]
+albedo_color = Color(0.34656936, 0.34656933, 0.34656933, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4n8n6"]
+material = SubResource("StandardMaterial3D_havm2")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a25eu"]
+albedo_color = Color(0.5079715, 0.5079715, 0.5079715, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_havm2"]
+material = SubResource("StandardMaterial3D_a25eu")
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwipc"]
+albedo_color = Color(0.41470394, 0.414704, 0.4147039, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2pm5s"]
+material = SubResource("StandardMaterial3D_pwipc")
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jwno4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_db7xk"]
+size = Vector3(3, 1, 1)
+
 [node name="Graveyard_Puzzle" type="Node3D" unique_id=1225975373]
+
+[node name="UID_Generator" type="Node" parent="." unique_id=334228899]
+script = ExtResource("2_0svg5")
+metadata/_custom_type_script = "uid://bul4myvyhnpjc"
+
+[node name="GridMap_Surface" type="GridMap" parent="." unique_id=1474529637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.03, 2)
+mesh_library = ExtResource("1_anilb")
+data = {
+"cells": PackedInt32Array(10, 65529, 1048598, 9, 65529, 1048599, 8, 65529, 1048599, 7, 65529, 16, 6, 65529, 1048599, 5, 65529, 1048599, 4, 65529, 655382, 4, 65533, 1441814, 5, 65533, 1441815, 8, 65533, 1441815, 9, 65533, 1441815, 10, 65533, 22, 6, 65533, 1441815, 7, 65533, 1441815, 10, 65530, 23, 9, 65530, 16, 8, 65530, 16, 6, 65530, 16, 5, 65530, 16, 4, 65530, 655383, 4, 65531, 1048592, 5, 65531, 16, 6, 65531, 16, 7, 65531, 16, 8, 65531, 16, 9, 65531, 16, 10, 65531, 23, 10, 65532, 23, 9, 65532, 16, 8, 65532, 16, 7, 65532, 16, 6, 65532, 16, 4, 65532, 655383, 5, 65532, 16)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="GridMap_Underground" type="GridMap" parent="." unique_id=1414095228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.03, 2)
+mesh_library = ExtResource("1_anilb")
+data = {
+"cells": PackedInt32Array(-393209, 65530, 655380, -393209, 65531, 655362, -393209, 65532, 655362, -393209, 65533, 3, -393210, 65533, 1441794, -393211, 65533, 1441794, -393212, 65533, 1441794, -458751, 65533, 1441794, -458752, 65533, 1441794)
+}
+metadata/_editor_floor_ = Vector3(0, -7, 0)
+
+[node name="Surface_Puzzle" type="Node3D" parent="." unique_id=1114016164]
+
+[node name="Secret_Hatch" type="Node3D" parent="Surface_Puzzle" unique_id=389233031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9)
+
+[node name="Bridge_Small" parent="Surface_Puzzle/Secret_Hatch" unique_id=996377687 instance=ExtResource("3_06143")]
+transform = Transform3D(-0.34202006, -0.47360504, -2.990034e-08, -0.93969256, 0.1723781, -8.215054e-08, 8.742277e-08, 1.7905675e-15, -1, 0, 0, 0)
+metadata/uid = "cf29363d-3e74-4c55-b046-a01692a90458"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-02T14:56:53"
+
+[node name="TempVisual_PassageTomb" type="Node3D" parent="Surface_Puzzle" unique_id=896744069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/TempVisual_PassageTomb" unique_id=1397055748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_4n8n6")
+skeleton = NodePath("")
+
+[node name="GravePuzzle 5Biggest_1smallest" type="Node3D" parent="Surface_Puzzle" unique_id=782339707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -5)
+
+[node name="Grave_5_Temp_Visual" type="Node3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest" unique_id=1606919386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_5_Temp_Visual" unique_id=1877017595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = SubResource("BoxMesh_havm2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_5_Temp_Visual" unique_id=2051221187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -0.5)
+mesh = SubResource("BoxMesh_2pm5s")
+
+[node name="Grave_3_Temp_Visual2" type="Node3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest" unique_id=679299987]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_3_Temp_Visual2" unique_id=1529624340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = SubResource("BoxMesh_havm2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_3_Temp_Visual2" unique_id=1329152867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -0.5)
+mesh = SubResource("BoxMesh_2pm5s")
+
+[node name="Grave_4_Temp_Visual3" type="Node3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest" unique_id=243452150]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_4_Temp_Visual3" unique_id=482256233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = SubResource("BoxMesh_havm2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_4_Temp_Visual3" unique_id=1356533486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -0.5)
+mesh = SubResource("BoxMesh_2pm5s")
+
+[node name="Grave_2_Temp_Visual4" type="Node3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest" unique_id=872107703]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_2_Temp_Visual4" unique_id=2011457152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = SubResource("BoxMesh_havm2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_2_Temp_Visual4" unique_id=1335420838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -0.5)
+mesh = SubResource("BoxMesh_2pm5s")
+
+[node name="Grave_1_Temp_Visual5" type="Node3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest" unique_id=1703495109]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 4, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_1_Temp_Visual5" unique_id=1545513208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = SubResource("BoxMesh_havm2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Surface_Puzzle/GravePuzzle 5Biggest_1smallest/Grave_1_Temp_Visual5" unique_id=1565100101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, -0.5)
+mesh = SubResource("BoxMesh_2pm5s")
+
+[node name="Temp_Tunnel" type="Node3D" parent="." unique_id=2049697415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -9)
+
+[node name="cairn_fake_wall" parent="Temp_Tunnel" unique_id=1015358736 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, -1)
+
+[node name="cairn_fake_wall2" parent="Temp_Tunnel" unique_id=1762829082 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 1)
+
+[node name="cairn_fake_wall3" parent="Temp_Tunnel" unique_id=1091240513 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -1.4, 0)
+
+[node name="cairn_fake_wall4" parent="Temp_Tunnel" unique_id=570466677 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -1.4, 0)
+
+[node name="cairn_fake_wall5" parent="Temp_Tunnel" unique_id=918547209 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7, -1)
+
+[node name="cairn_fake_wall6" parent="Temp_Tunnel" unique_id=363900275 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7, 1)
+
+[node name="cairn_fake_wall7" parent="Temp_Tunnel" unique_id=1038541489 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -2.7, 0)
+
+[node name="cairn_fake_wall8" parent="Temp_Tunnel" unique_id=401207960 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -2.7, 0)
+
+[node name="cairn_fake_wall9" parent="Temp_Tunnel" unique_id=1209020506 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -1)
+
+[node name="cairn_fake_wall10" parent="Temp_Tunnel" unique_id=719230697 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 1)
+
+[node name="cairn_fake_wall11" parent="Temp_Tunnel" unique_id=863590221 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -4, 0)
+
+[node name="cairn_fake_wall12" parent="Temp_Tunnel" unique_id=1752038362 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -4, 0)
+
+[node name="cairn_fake_wall13" parent="Temp_Tunnel" unique_id=1229906921 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2999997, -1)
+
+[node name="cairn_fake_wall14" parent="Temp_Tunnel" unique_id=887627843 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2999997, 1)
+
+[node name="cairn_fake_wall15" parent="Temp_Tunnel" unique_id=1163642421 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -5.2999997, 0)
+
+[node name="cairn_fake_wall16" parent="Temp_Tunnel" unique_id=1008749859 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -5.2999997, 0)
+
+[node name="cairn_fake_wall17" parent="Temp_Tunnel" unique_id=321280753 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.6, -1)
+
+[node name="cairn_fake_wall18" parent="Temp_Tunnel" unique_id=799136176 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.6, 1)
+
+[node name="cairn_fake_wall19" parent="Temp_Tunnel" unique_id=2041436678 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -6.6, 0)
+
+[node name="cairn_fake_wall20" parent="Temp_Tunnel" unique_id=311131082 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -6.6, 0)
+
+[node name="cairn_fake_wall21" parent="Temp_Tunnel" unique_id=676090698 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.9, -1)
+
+[node name="cairn_fake_wall22" parent="Temp_Tunnel" unique_id=1869126123 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.9, 1)
+
+[node name="cairn_fake_wall23" parent="Temp_Tunnel" unique_id=42350990 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -7.9, 0)
+
+[node name="cairn_fake_wall24" parent="Temp_Tunnel" unique_id=1194991560 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -7.9, 0)
+
+[node name="cairn_fake_wall25" parent="Temp_Tunnel" unique_id=23069032 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.2, -1)
+
+[node name="cairn_fake_wall26" parent="Temp_Tunnel" unique_id=2022559954 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.2, 1)
+
+[node name="cairn_fake_wall27" parent="Temp_Tunnel" unique_id=563310720 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -9.2, 0)
+
+[node name="cairn_fake_wall28" parent="Temp_Tunnel" unique_id=812962879 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -9.2, 0)
+
+[node name="cairn_fake_wall29" parent="Temp_Tunnel" unique_id=2036295072 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.2, -1)
+
+[node name="cairn_fake_wall30" parent="Temp_Tunnel" unique_id=974022323 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.2, 1)
+
+[node name="cairn_fake_wall31" parent="Temp_Tunnel" unique_id=1231966281 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -10.2, 0)
+
+[node name="cairn_fake_wall32" parent="Temp_Tunnel" unique_id=1116482898 instance=ExtResource("4_whw05")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -10.2, 0)
+
+[node name="Spooky_Underground" type="Node3D" parent="." unique_id=2046934437]
+
+[node name="Introduction" type="Node3D" parent="Spooky_Underground" unique_id=694921080]
+
+[node name="Intro_Gate" parent="Spooky_Underground/Introduction" unique_id=2077487765 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -12, -3)
+
+[node name="Intro_PressurePlate" parent="Spooky_Underground/Introduction" unique_id=790035545 instance=ExtResource("6_jwno4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -12, -3)
+
+[node name="Temp_Ramp" type="Node3D" parent="Spooky_Underground/Introduction" unique_id=1762203733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, -3)
+
+[node name="cairn_fake_wall" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=396868617 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="cairn_fake_wall2" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=49928891 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -0.9829825, -0.6882917, 0)
+
+[node name="cairn_fake_wall3" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=312166488 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -2.0478802, -1.4339411, 0)
+
+[node name="cairn_fake_wall4" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=654601229 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.9961948, 0.0871557, -3.5806277e-08, -0.0871557, -0.9961948, 1, 2.1855698e-08, -3.7855173e-08, -2.8670323, -2.0075176, 0)
+
+[node name="Temp_OilLamp_Visual" type="Node3D" parent="Spooky_Underground" unique_id=1121084350]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1, -11.7, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=217163840]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
+mesh = SubResource("SphereMesh_jwno4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=1639870891]
+transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
+mesh = SubResource("BoxMesh_db7xk")
