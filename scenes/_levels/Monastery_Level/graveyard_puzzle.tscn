@@ -1,11 +1,54 @@
 [gd_scene format=3 uid="uid://dhhydy85jcqtg"]
 
 [ext_resource type="MeshLibrary" uid="uid://bu208a8l5866i" path="res://scenes/_levels/_palettes/cairn/meshlibrary_cairn.tres" id="1_anilb"]
+[ext_resource type="MeshLibrary" uid="uid://br861hnjhp6ry" path="res://scenes/_levels/_palettes/gmpf_meshlib.tres" id="1_pv3w6"]
 [ext_resource type="Script" uid="uid://bul4myvyhnpjc" path="res://scripts/saving/uid_generator.gd" id="2_0svg5"]
+[ext_resource type="Script" uid="uid://ubfk2a80dhfp" path="res://addons/grid_map_pathfinding/grid_map_pathfinding.gd" id="2_cavvb"]
 [ext_resource type="PackedScene" uid="uid://bm62kimh3kwhr" path="res://scenes/interactions/_receivers/bridge/bridge_small.tscn" id="3_06143"]
 [ext_resource type="PackedScene" uid="uid://d2ict3hg28spx" path="res://scenes/_levels/_palettes/cairn/props/cairn_fake_wall.tscn" id="4_whw05"]
 [ext_resource type="PackedScene" uid="uid://dt13fur6twjep" path="res://scenes/interactions/_receivers/gate/gate.tscn" id="5_g4cb4"]
 [ext_resource type="PackedScene" uid="uid://csot2mi7746ll" path="res://scenes/interactions/_triggers/pressure_plate/pressure_plate.tscn" id="6_jwno4"]
+[ext_resource type="PackedScene" uid="uid://cfhacobhksnxe" path="res://scenes/_levels/_palettes/cairn/props/cairn_dirtwall.tscn" id="7_db7xk"]
+[ext_resource type="PackedScene" uid="uid://cruv8v8wh8l06" path="res://scenes/interactions/_special/saving_stone/saving_stone.tscn" id="8_fg22r"]
+[ext_resource type="PackedScene" uid="uid://bsdlm8rcrt2j" path="res://scenes/interactions/_triggers/area_triggers/player_area_trigger.tscn" id="8_fq781"]
+[ext_resource type="PackedScene" uid="uid://drsdttca4hc5w" path="res://scenes/enemy_new/enemy_ballybog_new.tscn" id="11_cavvb"]
+[ext_resource type="PackedScene" uid="uid://dnorxmo52wwjn" path="res://scenes/interactions/_receivers/gate/stone_gate.tscn" id="12_t0ixh"]
+[ext_resource type="PackedScene" uid="uid://ck1b6l8s7xnxi" path="res://scenes/interactions/_triggers/lever/lever.tscn" id="13_imaq7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_jwno4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_db7xk"]
+size = Vector3(3, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4n8n6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_havm2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t0ixh"]
+albedo_color = Color(0.39942783, 0.3994278, 0.39942777, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cavvb"]
+material = SubResource("StandardMaterial3D_t0ixh")
+size = Vector3(1, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cavvb"]
+albedo_color = Color(0.7051941, 0.70519346, 0.7051938, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t0ixh"]
+material = SubResource("StandardMaterial3D_cavvb")
+size = Vector3(1, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pm5s"]
+albedo_color = Color(0.40960324, 0.40960327, 0.40960324, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_imaq7"]
+material = SubResource("StandardMaterial3D_2pm5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pg7no"]
+albedo_color = Color(0.3505784, 0.65237767, 0.94113475, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d1anc"]
+material = SubResource("StandardMaterial3D_pg7no")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_havm2"]
 albedo_color = Color(0.34656936, 0.34656933, 0.34656933, 1)
@@ -28,12 +71,22 @@ albedo_color = Color(0.41470394, 0.414704, 0.4147039, 1)
 material = SubResource("StandardMaterial3D_pwipc")
 size = Vector3(1, 0.2, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_jwno4"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_db7xk"]
-size = Vector3(3, 1, 1)
-
 [node name="Graveyard_Puzzle" type="Node3D" unique_id=1225975373]
+
+[node name="GridMapPathFinding2" type="GridMap" parent="." unique_id=776244363 groups=["GMPF"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -2.5, 0)
+visible = false
+mesh_library = ExtResource("1_pv3w6")
+cell_size = Vector3(1, 1, 1)
+cell_octant_size = 4
+data = {
+"cells": PackedInt32Array(-720930, 1, 0, -720930, 0, 0, -720930, 65535, 0, -720930, 65534, 0, -720930, 65533, 0, -720930, 65532, 0, -720931, 65532, 0, -720932, 65532, 0, -720933, 65532, 0, -720934, 65532, 0, -720935, 65532, 0, -720936, 65532, 0, -720937, 65532, 0, -720938, 65532, 0, -720938, 65533, 0, -720938, 65534, 0, -720938, 65535, 0, -720938, 0, 0, -720938, 1, 0, -720939, 65532, 0, -720940, 65532, 0, -720941, 65532, 0, -720942, 65532, 0, -720943, 65532, 0, -720944, 65532, 0, -720944, 65531, 0, -720944, 65530, 0, -720944, 65529, 0, -720945, 65531, 0, -720946, 65531, 0, -720946, 65532, 0, -720946, 65533, 0, -720946, 65534, 0, -720945, 65534, 0, -720945, 65533, 0, -720945, 65532, 0, -720944, 65533, 0, -720944, 65534, 0, -720947, 65533, 655360, -720947, 65532, 655360, -720943, 65533, 655360, -720943, 65534, 655360, -720942, 65534, 655360, -720942, 65533, 655360, -720941, 65534, 655360, -720941, 65533, 655360, -720943, 65531, 655360, -720942, 65531, 655360, -720941, 65531, 655360, -720940, 65531, 655360, -720940, 65533, 655360, -720940, 65534, 655360, -720939, 65534, 655360, -720939, 65533, 655360, -720939, 65531, 655360, -720938, 65531, 655360, -720937, 65531, 655360, -720937, 65533, 655360, -720936, 65533, 655360, -720936, 65531, 655360, -720935, 65531, 655360, -720934, 65531, 655360, -720933, 65531, 655360, -720932, 65531, 655360, -720931, 65531, 655360, -720930, 65531, 655360, -720929, 65531, 655360, -720929, 65532, 655360, -720929, 65533, 655360, -720935, 65533, 655360, -720934, 65533, 655360, -720933, 65533, 655360, -720932, 65533, 655360, -720931, 65533, 655360, -720937, 65534, 655360, -720936, 65534, 655360, -720935, 65534, 655360, -720934, 65534, 655360, -720933, 65534, 655360, -720932, 65534, 655360, -720931, 65534, 655360, -720929, 65534, 655360, -720928, 65533, 655360, -720928, 65532, 655360, -720928, 65531, 655360, -720928, 65534, 655360, -720939, 1, 655361, -720939, 0, 655361, -720939, 65535, 655361, -720940, 65535, 655361, -720942, 65535, 655361, -720941, 65535, 655361, -720943, 65535, 655361, -720944, 65535, 655361, -720945, 65535, 655361, -720946, 65535, 655361, -720947, 65535, 655361, -720947, 65534, 655361, -720949, 65533, 655361, -720949, 65532, 655361, -720948, 65532, 655361, -720948, 65533, 655361, -720948, 65531, 655361, -720947, 65531, 655361, -720947, 65530, 655361, -720946, 65530, 655361, -720945, 65530, 655361, -720945, 65529, 655361, -720945, 65528, 655361, -720944, 65528, 655361, -720943, 65530, 655361, -720942, 65529, 655361, -720941, 65530, 655361, -720942, 65530, 655361, -720940, 65530, 655361, -720939, 65530, 655361, -720939, 65529, 655361, -720938, 65530, 655361, -720937, 65529, 655361, -720937, 65528, 655361, -720936, 65528, 655361, -720936, 65529, 655360, -720937, 65530, 655361, -720936, 65530, 655360, -720935, 65530, 655361, -720934, 65530, 655361, -720933, 65530, 655361, -720928, 65530, 655361, -720929, 65530, 655361, -720930, 65530, 655361, -720931, 65530, 655361, -720932, 65530, 655361, -720928, 65535, 655361, -720929, 65535, 655361, -720931, 0, 655361, -720931, 1, 655361, -720931, 65535, 655361, -720932, 0, 655361, -720932, 65535, 655361, -720933, 65535, 655361, -720934, 65535, 655361, -720935, 65535, 655361, -720936, 65535, 655361, -720937, 65535, 655361)
+}
+script = ExtResource("2_cavvb")
+walkable_items = Array[int]([0])
+debug_start_cell = Vector3i(-3, 2, -7)
+debug_end_cell = Vector3i(0, 2, 1)
+metadata/_editor_floor_ = Vector3(0, -12, 0)
 
 [node name="UID_Generator" type="Node" parent="." unique_id=334228899]
 script = ExtResource("2_0svg5")
@@ -48,12 +101,264 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="GridMap_Underground" type="GridMap" parent="." unique_id=1414095228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.03, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.97, 2)
 mesh_library = ExtResource("1_anilb")
 data = {
-"cells": PackedInt32Array(-393209, 65530, 655380, -393209, 65531, 655362, -393209, 65532, 655362, -393209, 65533, 3, -393210, 65533, 1441794, -393211, 65533, 1441794, -393212, 65533, 1441794, -458751, 65533, 1441794, -458752, 65533, 1441794)
+"cells": PackedInt32Array(-393209, 65530, 655380, -393209, 65531, 655362, -393209, 65532, 655362, -393209, 65533, 3, -393210, 65533, 1441794, -393211, 65533, 1441794, -393212, 65533, 1441794, -458751, 65533, 1441794, -458752, 65533, 1441794, -393221, 65531, 1048578, -393220, 65531, 1048579, -393218, 65535, 3, -393219, 65535, 1048578, -393222, 65531, 655363, -393222, 65532, 2, -393223, 65533, 1441794, -393217, 65533, 1441794, -393218, 65533, 655363, -393218, 65534, 655362, -393220, 65534, 2, -393220, 65533, 2, -393220, 65532, 2, -393220, 65535, 1441795, -393222, 65533, 3, -393224, 65533, 1441794, -393225, 65533, 1441794, -393226, 65533, 655361, -393226, 65534, 4, -393227, 65533, 1048578, -393228, 65532, 1048579, -393228, 65534, 3, -393229, 65532, 655361, -393230, 65532, 655361, -393231, 65532, 655361, -393232, 65531, 655364, -393233, 65532, 655361, -393234, 65532, 655361, -393235, 65532, 655361, -393236, 65531, 655364, -393237, 65532, 655363, -393238, 65533, 1441794, -393237, 65534, 1441795, -393236, 65534, 1, -393235, 65534, 1, -393234, 65534, 1, -393233, 65535, 4, -393232, 65534, 1, -393231, 65534, 1, -393230, 65534, 1, -393229, 65535, 4, -393231, 65533, 655360, -393232, 65533, 655360, -393232, 65532, 655360, -393233, 65533, 655360, -393233, 65534, 655360, -393234, 65533, 655360, -393235, 65533, 655360, -393236, 65533, 655360, -393236, 65532, 655360, -393237, 65533, 655360, -393230, 65533, 655360, -393229, 65533, 655360, -393228, 65533, 655360, -393229, 65534, 655360, -393239, 65533, 1048578, -393240, 65533, 1048578, -393241, 65533, 1048578, -393242, 65534, 4, -393242, 65533, 1441793, -393242, 65532, 655362, -393242, 65531, 655362, -393242, 65530, 655362, -393242, 65529, 655362, -393242, 65527, 655362, -393243, 65528, 1441796, -393242, 65528, 1048577, -393241, 65526, 1, -393243, 65526, 1, -393240, 65526, 3, -393244, 65526, 1441795, -393240, 65522, 1048579, -393244, 65522, 655363, -393243, 65522, 655361, -393241, 65522, 655361, -393244, 65525, 1441793, -393244, 65523, 1441793, -393240, 65525, 1048577, -393240, 65523, 1048577, -393245, 65524, 1441796, -393239, 65524, 1048580, -393242, 65521, 2, -393242, 65520, 2, -393242, 65519, 2, -393242, 65522, 0, -393242, 65523, 0, -393241, 65523, 0, -393240, 65524, 0, -393241, 65524, 0, -393242, 65524, 0, -393243, 65524, 0, -393243, 65523, 0, -393244, 65524, 0, -393243, 65525, 0, -393242, 65525, 0, -393241, 65525, 0, -393242, 65526, 0)
 }
 metadata/_editor_floor_ = Vector3(0, -7, 0)
+
+[node name="Spooky_Underground" type="Node3D" parent="." unique_id=2046934437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="Introduction" type="Node3D" parent="Spooky_Underground" unique_id=694921080]
+
+[node name="Intro_Gate" parent="Spooky_Underground/Introduction" unique_id=2077487765 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -12, -3)
+metadata/uid = "cb43df42-a8f2-4587-895d-1b3bfee4d94e"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Intro_PressurePlate" parent="Spooky_Underground/Introduction" unique_id=790035545 instance=ExtResource("6_jwno4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -12, -3)
+metadata/uid = "85b29b0d-2a5c-4538-b896-d7034863ba1b"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Temp_Ramp" type="Node3D" parent="Spooky_Underground/Introduction" unique_id=1762203733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, -3)
+
+[node name="Dirt Wall" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1855664681 instance=ExtResource("7_db7xk")]
+transform = Transform3D(-4.371139e-08, -0.6882918, -1.965965, 0, 0.9829825, -1.3765836, 1, -3.0086188e-08, -8.5935056e-08, -1.4264235, -0.81915206, -2.2)
+
+[node name="Dirt Wall2" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=240542704 instance=ExtResource("7_db7xk")]
+transform = Transform3D(-4.371139e-08, -0.6882918, -1.965965, 0, 0.9829825, -1.3765836, 1, -3.0086188e-08, -8.5935056e-08, -1.4264237, -0.81915206, 0.19999993)
+
+[node name="Dirt Wall3" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=141237496 instance=ExtResource("7_db7xk")]
+transform = Transform3D(-0.5735764, 1.7256728e-08, -1.965965, 0.819152, -5.4447483e-08, -1.3765833, -6.878321e-08, -1.2, 1.1920929e-07, -2.344146, 0.49149144, 1.5999999)
+
+[node name="cairn_fake_wall" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=396868617 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="cairn_fake_wall2" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=49928891 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -0.9829825, -0.6882917, 0)
+
+[node name="cairn_fake_wall3" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=312166488 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -2.0478802, -1.4339411, 0)
+
+[node name="cairn_fake_wall4" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=654601229 instance=ExtResource("4_whw05")]
+transform = Transform3D(2.5071824e-08, -0.9961948, 0.0871557, -3.5806277e-08, -0.0871557, -0.9961948, 1, 2.1855698e-08, -3.7855173e-08, -2.8670323, -2.0075176, 0)
+
+[node name="cairn_fake_wall5" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1543373326 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -0.74264234, -0.42832536, -1)
+
+[node name="cairn_fake_wall6" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=72140876 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -1.4882917, 0.63657236, -1)
+
+[node name="cairn_fake_wall7" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1305190486 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -2.217116, -1.460763, -1)
+
+[node name="cairn_fake_wall8" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1370121603 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -2.9627655, -0.3958652, -1)
+
+[node name="cairn_fake_wall9" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=981409048 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -0.74264234, -0.42832536, 1)
+
+[node name="cairn_fake_wall10" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=197808727 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -1.4882917, 0.63657236, 1)
+
+[node name="cairn_fake_wall11" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=403303352 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -2.217116, -1.460763, 1)
+
+[node name="cairn_fake_wall12" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1774068146 instance=ExtResource("4_whw05")]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, -2.9627655, -0.3958652, 1)
+
+[node name="cairn_fake_wall13" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=2051215913 instance=ExtResource("4_whw05")]
+transform = Transform3D(-1.7477635e-08, 0.81915206, -0.57357645, -7.1842614e-08, 0.57357645, 0.8191521, 1, 6.08053e-08, -1.3027009e-15, -4.060633, 0.30032906, 0)
+
+[node name="cairn_fake_wall14" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=686048915 instance=ExtResource("4_whw05")]
+transform = Transform3D(-1.7477635e-08, 0.81915206, -0.57357645, -7.1842614e-08, 0.57357645, 0.8191521, 1, 6.08053e-08, -1.3027009e-15, -2.9957354, 1.0459784, 7.904689e-08)
+
+[node name="cairn_fake_wall15" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=1743728619 instance=ExtResource("4_whw05")]
+transform = Transform3D(-1.7477635e-08, 1.494292, -0.0871557, -7.184262e-08, 0.1307336, 0.9961948, 1, 4.3430774e-08, 2.1220687e-08, -1.9308376, 1.7916279, 1.5809378e-07)
+
+[node name="Temp_OilLamp_Visual" type="Node3D" parent="Spooky_Underground" unique_id=1121084350]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1, -11.7, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=217163840]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
+mesh = SubResource("SphereMesh_jwno4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=1639870891]
+transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
+mesh = SubResource("BoxMesh_db7xk")
+
+[node name="First_Underground_Puzzle" type="Node3D" parent="Spooky_Underground" unique_id=1297775032]
+
+[node name="End_Gate" parent="Spooky_Underground/First_Underground_Puzzle" unique_id=809418820 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22, -12, -3)
+metadata/uid = "7fcd0678-6e28-4e14-a267-ccfb002ee971"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="PlayerAreaTrigger_EndGate" parent="Spooky_Underground/First_Underground_Puzzle" unique_id=917204587 instance=ExtResource("8_fq781")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -14, -3)
+
+[node name="Area3D" type="Area3D" parent="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate" unique_id=1341486635]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate/Area3D" unique_id=298035895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_4n8n6")
+
+[node name="Second_Pushing_Puzzle" type="Node3D" parent="Spooky_Underground" unique_id=1943903294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -14, -3)
+
+[node name="Ballybog_Part" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle" unique_id=12012745]
+
+[node name="PlayerAreaTrigger_Ballybog" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part" unique_id=1633603926 instance=ExtResource("8_fq781")]
+
+[node name="Area3D" type="Area3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog" unique_id=281629825]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog/Area3D" unique_id=969209328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8000002, 0)
+shape = SubResource("SphereShape3D_havm2")
+
+[node name="Ballybog_PatrolPoints" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part" unique_id=913980835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+
+[node name="Ballybog_PP_1" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog_PatrolPoints" unique_id=168649379]
+
+[node name="Ballybog_PP_2" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog_PatrolPoints" unique_id=1159055877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Ballybog_PP_3" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog_PatrolPoints" unique_id=1796925934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -4)
+
+[node name="Ballybog" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part" unique_id=1712475425 node_paths=PackedStringArray("grid_map", "patrol_points") instance=ExtResource("11_cavvb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+grid_map = NodePath("../../../../GridMapPathFinding2")
+patrol_points = [NodePath("../Ballybog_PatrolPoints/Ballybog_PP_1"), NodePath("../Ballybog_PatrolPoints/Ballybog_PP_2"), NodePath("../Ballybog_PatrolPoints/Ballybog_PP_3"), NodePath("../Ballybog_PatrolPoints/Ballybog_PP_2")]
+metadata/uid = "749f7898-9036-44ce-b7af-7d9c13f1c4db"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Ballybog_Gate" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part" unique_id=1526062309 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+metadata/uid = "d00d4914-fe65-4ecf-8543-655a951c3ad9"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Ballybog_PressurePlate" parent="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part" unique_id=1837751589 instance=ExtResource("6_jwno4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
+weight_to_activate = 12.0
+metadata/uid = "5dc8da91-993b-476b-8e49-fab69e8a8c58"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Temp_GraveStone_Vis" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle" unique_id=318231741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.6000004, -3.8000002)
+
+[node name="Tempary_GraveStone_Biggest" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis" unique_id=190202256]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Biggest" unique_id=696735865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3499999)
+mesh = SubResource("BoxMesh_cavvb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Biggest" unique_id=143508086]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0.05000019)
+mesh = SubResource("BoxMesh_t0ixh")
+
+[node name="Tempary_GraveStone_Medium" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis" unique_id=1223314317]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -8, -0.10000038, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Medium" unique_id=2066533857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3499999)
+mesh = SubResource("BoxMesh_cavvb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Medium" unique_id=2016063163]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0.05000019)
+mesh = SubResource("BoxMesh_t0ixh")
+
+[node name="Tempary_GraveStone_Smallest" type="Node3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis" unique_id=287703474]
+transform = Transform3D(-0.6, 0, 9.059749e-08, 0, 0.6, 0, -9.059749e-08, 0, -0.6, -2, -0.20000076, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Smallest" unique_id=19591297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3499999)
+mesh = SubResource("BoxMesh_cavvb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis/Tempary_GraveStone_Smallest" unique_id=2079809460]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0.05000019)
+mesh = SubResource("BoxMesh_t0ixh")
+
+[node name="Pushing_Puzzle_EndGate" parent="Spooky_Underground/Second_Pushing_Puzzle/Temp_GraveStone_Vis" unique_id=1884761116 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, -0.6000004, 3.8000002)
+metadata/uid = "bbf94a31-3bcb-4b86-8a1c-a904eafebb64"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Banshee_Jumpscare" type="Node3D" parent="Spooky_Underground" unique_id=1473636415]
+
+[node name="PressurePlate_JumpScare" parent="Spooky_Underground/Banshee_Jumpscare" unique_id=109610196 instance=ExtResource("6_jwno4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -14, -13)
+metadata/uid = "9f405500-e829-4ee1-a7e5-18dc1f8fa0f4"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="RockGate" parent="Spooky_Underground/Banshee_Jumpscare" unique_id=408831576 instance=ExtResource("12_t0ixh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -13.7, -2)
+metadata/uid = "a1dcb7e4-63ae-45d1-8e95-f92d5e9a8beb"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Banshee_JumpScare_Gate" parent="Spooky_Underground/Banshee_Jumpscare" unique_id=388400019 instance=ExtResource("5_g4cb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -14, -16)
+metadata/uid = "7761bc11-5ca6-4fc6-9020-5ee927277c39"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Temp_Projector" type="Node3D" parent="Spooky_Underground/Banshee_Jumpscare" unique_id=492911894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -13, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Banshee_Jumpscare/Temp_Projector" unique_id=2072854699]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_imaq7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Banshee_Jumpscare/Temp_Projector" unique_id=1605349359]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0, 0, -0.19999981)
+mesh = SubResource("CapsuleMesh_d1anc")
+
+[node name="Banshee_WaveShooter_Part" type="Node3D" parent="Spooky_Underground" unique_id=2116745796]
+
+[node name="cairn_fake_wall" parent="Spooky_Underground/Banshee_WaveShooter_Part" unique_id=423220409 instance=ExtResource("4_whw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -14, -20.1)
+
+[node name="Projector_Lever" parent="Spooky_Underground/Banshee_WaveShooter_Part" unique_id=1692381032 instance=ExtResource("13_imaq7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -13, -20)
+metadata/lock_uid = true
+metadata/uid = "3f61134a-75e9-42c6-8621-5801681b50d0"
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Temp_Empty_Projector" type="Node3D" parent="Spooky_Underground/Banshee_WaveShooter_Part" unique_id=617008403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -13, -22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Banshee_WaveShooter_Part/Temp_Empty_Projector" unique_id=1136632968]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 1.2000008)
+mesh = SubResource("BoxMesh_imaq7")
+
+[node name="Wave_Gates" type="Node3D" parent="Spooky_Underground/Banshee_WaveShooter_Part" unique_id=644500349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.021904, -13.51199, -20.8367)
+
+[node name="Stone_Gate_Right" parent="Spooky_Underground/Banshee_WaveShooter_Part/Wave_Gates" unique_id=1923930133 instance=ExtResource("12_t0ixh")]
+transform = Transform3D(-2.6882503e-08, 0, -0.615, 0, 0.615, 0, 0.615, 0, -2.6882503e-08, 5.1219025, -0.2880106, -0.16329956)
+
+[node name="Stone_Gate_Left" parent="Spooky_Underground/Banshee_WaveShooter_Part/Wave_Gates" unique_id=2092968412 instance=ExtResource("12_t0ixh")]
+transform = Transform3D(-2.6882503e-08, 0, 0.615, 0, 0.615, 0, -0.615, 0, -2.6882503e-08, -4.978096, -0.2880106, -0.16329956)
+metadata/uid = "68423760-15c6-474b-8732-6e1031069ef6"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T16:48:47"
+
+[node name="Stone_Gate_Front" parent="Spooky_Underground/Banshee_WaveShooter_Part/Wave_Gates" unique_id=1582020884 instance=ExtResource("12_t0ixh")]
+transform = Transform3D(0.615, 0, 0, 0, 0.615, 0, 0, 0, 0.615, 0.021903992, -0.2880106, -5.2633)
 
 [node name="Surface_Puzzle" type="Node3D" parent="." unique_id=1114016164]
 
@@ -183,86 +488,21 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 
 [node name="cairn_fake_wall16" parent="Temp_Tunnel" unique_id=1008749859 instance=ExtResource("4_whw05")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -5.2999997, 0)
 
-[node name="cairn_fake_wall17" parent="Temp_Tunnel" unique_id=321280753 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.6, -1)
+[node name="Save_Points" type="Node3D" parent="." unique_id=1990636583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
-[node name="cairn_fake_wall18" parent="Temp_Tunnel" unique_id=799136176 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.6, 1)
+[node name="SavingStone_1" parent="Save_Points" unique_id=452927148 instance=ExtResource("8_fg22r")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27, -14, -1)
 
-[node name="cairn_fake_wall19" parent="Temp_Tunnel" unique_id=2041436678 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -6.6, 0)
+[node name="SavingStone_2" parent="Save_Points" unique_id=659759005 instance=ExtResource("8_fg22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, -14, -13)
 
-[node name="cairn_fake_wall20" parent="Temp_Tunnel" unique_id=311131082 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -6.6, 0)
-
-[node name="cairn_fake_wall21" parent="Temp_Tunnel" unique_id=676090698 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.9, -1)
-
-[node name="cairn_fake_wall22" parent="Temp_Tunnel" unique_id=1869126123 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.9, 1)
-
-[node name="cairn_fake_wall23" parent="Temp_Tunnel" unique_id=42350990 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -7.9, 0)
-
-[node name="cairn_fake_wall24" parent="Temp_Tunnel" unique_id=1194991560 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -7.9, 0)
-
-[node name="cairn_fake_wall25" parent="Temp_Tunnel" unique_id=23069032 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.2, -1)
-
-[node name="cairn_fake_wall26" parent="Temp_Tunnel" unique_id=2022559954 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.2, 1)
-
-[node name="cairn_fake_wall27" parent="Temp_Tunnel" unique_id=563310720 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -9.2, 0)
-
-[node name="cairn_fake_wall28" parent="Temp_Tunnel" unique_id=812962879 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -9.2, 0)
-
-[node name="cairn_fake_wall29" parent="Temp_Tunnel" unique_id=2036295072 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.2, -1)
-
-[node name="cairn_fake_wall30" parent="Temp_Tunnel" unique_id=974022323 instance=ExtResource("4_whw05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.2, 1)
-
-[node name="cairn_fake_wall31" parent="Temp_Tunnel" unique_id=1231966281 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -10.2, 0)
-
-[node name="cairn_fake_wall32" parent="Temp_Tunnel" unique_id=1116482898 instance=ExtResource("4_whw05")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, -10.2, 0)
-
-[node name="Spooky_Underground" type="Node3D" parent="." unique_id=2046934437]
-
-[node name="Introduction" type="Node3D" parent="Spooky_Underground" unique_id=694921080]
-
-[node name="Intro_Gate" parent="Spooky_Underground/Introduction" unique_id=2077487765 instance=ExtResource("5_g4cb4")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -12, -3)
-
-[node name="Intro_PressurePlate" parent="Spooky_Underground/Introduction" unique_id=790035545 instance=ExtResource("6_jwno4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -12, -3)
-
-[node name="Temp_Ramp" type="Node3D" parent="Spooky_Underground/Introduction" unique_id=1762203733]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, -3)
-
-[node name="cairn_fake_wall" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=396868617 instance=ExtResource("4_whw05")]
-transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, 0, 0, 0)
-
-[node name="cairn_fake_wall2" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=49928891 instance=ExtResource("4_whw05")]
-transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -0.9829825, -0.6882917, 0)
-
-[node name="cairn_fake_wall3" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=312166488 instance=ExtResource("4_whw05")]
-transform = Transform3D(2.5071824e-08, -0.8191521, 0.57357645, -3.5806277e-08, -0.57357645, -0.8191521, 1, 0, -4.371139e-08, -2.0478802, -1.4339411, 0)
-
-[node name="cairn_fake_wall4" parent="Spooky_Underground/Introduction/Temp_Ramp" unique_id=654601229 instance=ExtResource("4_whw05")]
-transform = Transform3D(2.5071824e-08, -0.9961948, 0.0871557, -3.5806277e-08, -0.0871557, -0.9961948, 1, 2.1855698e-08, -3.7855173e-08, -2.8670323, -2.0075176, 0)
-
-[node name="Temp_OilLamp_Visual" type="Node3D" parent="Spooky_Underground" unique_id=1121084350]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 1, -11.7, -3)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=217163840]
-transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
-mesh = SubResource("SphereMesh_jwno4")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Spooky_Underground/Temp_OilLamp_Visual" unique_id=1639870891]
-transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
-mesh = SubResource("BoxMesh_db7xk")
+[connection signal="on_activated" from="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate" to="Spooky_Underground/First_Underground_Puzzle/End_Gate" method="close_gate"]
+[connection signal="area_entered" from="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate/Area3D" to="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate" method="_player_entered"]
+[connection signal="area_exited" from="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate/Area3D" to="Spooky_Underground/First_Underground_Puzzle/PlayerAreaTrigger_EndGate" method="_player_exited"]
+[connection signal="on_activated" from="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog" to="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog" method="enable_me"]
+[connection signal="area_entered" from="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog/Area3D" to="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog" method="_player_entered"]
+[connection signal="area_exited" from="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog/Area3D" to="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/PlayerAreaTrigger_Ballybog" method="_player_exited"]
+[connection signal="on_change" from="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog_PressurePlate" to="Spooky_Underground/Second_Pushing_Puzzle/Ballybog_Part/Ballybog_Gate" method="open_gate"]
+[connection signal="on_activated" from="Spooky_Underground/Banshee_Jumpscare/PressurePlate_JumpScare" to="Spooky_Underground/Banshee_Jumpscare/RockGate" method="open_gate"]
+[connection signal="on_activated" from="Spooky_Underground/Banshee_Jumpscare/PressurePlate_JumpScare" to="Spooky_Underground/Banshee_Jumpscare/Banshee_JumpScare_Gate" method="open_gate"]

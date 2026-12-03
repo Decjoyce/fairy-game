@@ -1,3 +1,360 @@
 [gd_scene format=3 uid="uid://murldtvgo0mf"]
 
+[ext_resource type="MeshLibrary" uid="uid://bu208a8l5866i" path="res://scenes/_levels/_palettes/cairn/meshlibrary_cairn.tres" id="1_ehijs"]
+[ext_resource type="Script" uid="uid://bul4myvyhnpjc" path="res://scripts/saving/uid_generator.gd" id="1_vfqnp"]
+[ext_resource type="PackedScene" uid="uid://pfsmibp55qi" path="res://scenes/interactions/_receivers/bridge/bridge.tscn" id="2_hmqv5"]
+[ext_resource type="PackedScene" uid="uid://d2ict3hg28spx" path="res://scenes/_levels/_palettes/cairn/props/cairn_fake_wall.tscn" id="4_jbj4s"]
+[ext_resource type="PackedScene" uid="uid://csot2mi7746ll" path="res://scenes/interactions/_triggers/pressure_plate/pressure_plate.tscn" id="4_o4xr2"]
+[ext_resource type="PackedScene" uid="uid://ck1b6l8s7xnxi" path="res://scenes/interactions/_triggers/lever/lever.tscn" id="5_yk837"]
+[ext_resource type="PackedScene" uid="uid://dt13fur6twjep" path="res://scenes/interactions/_receivers/gate/gate.tscn" id="7_3dmpj"]
+[ext_resource type="PackedScene" uid="uid://c8cao0ywqamsf" path="res://scenes/interactions/ReusableStones/stonepile_no_pile_reusable_stones.tscn" id="8_7u84l"]
+[ext_resource type="PackedScene" uid="uid://dmighlk8j2g37" path="res://scenes/interactions/_receivers/bridge/long_bridge.tscn" id="9_au4ji"]
+[ext_resource type="PackedScene" uid="uid://bmiljk53ks7e7" path="res://scenes/interactions/_receivers/wip_spike_trap/spike_trap_floor.tscn" id="10_fgnvs"]
+[ext_resource type="Script" uid="uid://cfmswqnu6u0bl" path="res://scenes/interactions/_receivers/_logic/counter/counter.gd" id="11_i7jf0"]
+[ext_resource type="PackedScene" uid="uid://dqh8lru4mt2ap" path="res://scenes/interactions/interactables/items/all_items/breakables/item_urn.tscn" id="12_i7jf0"]
+[ext_resource type="PackedScene" uid="uid://dcbfb4frwgj7c" path="res://scenes/interactions/_triggers/chain/chain.tscn" id="13_f0ams"]
+[ext_resource type="PackedScene" uid="uid://qu5rxgbydmet" path="res://scenes/interactions/_triggers/button/button.tscn" id="13_hyik0"]
+[ext_resource type="PackedScene" uid="uid://dnorxmo52wwjn" path="res://scenes/interactions/_receivers/gate/stone_gate.tscn" id="15_nt7aj"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4n8n6"]
+top_radius = 1.4
+bottom_radius = 1.4
+height = 0.09999999
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4n8n6"]
+size = Vector3(11.1, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_havm2"]
+size = Vector3(12.6, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a25eu"]
+size = Vector3(15.5, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2pm5s"]
+size = Vector3(17.5, 1, 3.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgnvs"]
+albedo_color = Color(0.40960324, 0.40960327, 0.40960324, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7jf0"]
+material = SubResource("StandardMaterial3D_fgnvs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwipc"]
+albedo_color = Color(0.6217962, 0.51562893, 0.36925668, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fgnvs"]
+material = SubResource("StandardMaterial3D_pwipc")
+size = Vector3(1, 1, 0.6)
+
+[sub_resource type="SphereMesh" id="SphereMesh_i7jf0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hyik0"]
+size = Vector3(3, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pwipc"]
+size = Vector3(11.1, 1, 1.9)
+
 [node name="Bog_Level" type="Node3D" unique_id=1103232100]
+
+[node name="UID_Generator" type="Node" parent="." unique_id=1754209598]
+script = ExtResource("1_vfqnp")
+metadata/_custom_type_script = "uid://bul4myvyhnpjc"
+
+[node name="GridMap_Bog" type="GridMap" parent="." unique_id=790134587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1.03, 2)
+mesh_library = ExtResource("1_ehijs")
+data = {
+"cells": PackedInt32Array(4, 65534, 16, 4, 65533, 16, 4, 65529, 16, 4, 65528, 16, 5, 65528, 16, 5, 65529, 16, 5, 65534, 16, 5, 65533, 16, 13, 65529, 16, 13, 65528, 16, 14, 65528, 16, 14, 65529, 16, 9, 65525, 16, 8, 65525, 16, 8, 65524, 16, 9, 65524, 16, 14, 65519, 16, 14, 65520, 16, 15, 65520, 16, 15, 65519, 16, 3, 65519, 16, 3, 65520, 16, 2, 65520, 16, 2, 65519, 16, 1, 65519, 16, 1, 65520, 16, 3, 65514, 16, 3, 65513, 16, 7, 65510, 16, 7, 65509, 16, 7, 65508, 16, 7, 65507, 16, 7, 65506, 16, 8, 65506, 16, 8, 65507, 16, 8, 65508, 16, 8, 65509, 16, 8, 65510, 16, 14, 65514, 16, 14, 65513, 16, 13, 65509, 16, 14, 65509, 16, 14, 65508, 16, 13, 65508, 16, 13, 65507, 16, 13, 65506, 16, 12, 65506, 16, 11, 65506, 16, 11, 65507, 16, 4, 65514, 16, 4, 65513, 16, 3, 65512, 16, 3, 65511, 16, 3, 65510, 16, 3, 65509, 16, 4, 65509, 16, 5, 65509, 16, 13, 65501, 16, 13, 65502, 16, 13, 65500, 16, 14, 65501, 16, 8, 65497, 16, 7, 65497, 16, 6, 65497, 16, 5, 65497, 16, 4, 65497, 16, 9, 65497, 16, 10, 65497, 16, 11, 65497, 16, 12, 65497, 16, 12, 65494, 16, 12, 65495, 16, 12, 65496, 16, 3, 65497, 16, 3, 65496, 16, 4, 65496, 16, 4, 65495, 16, 4, 65494, 16, 3, 65494, 16, 3, 65495, 16, 5, 65494, 16, 6, 65494, 16, 7, 65494, 16, 8, 65494, 16, 9, 65494, 16, 10, 65494, 16, 11, 65494, 16, 11, 65495, 16, 10, 65495, 16, 9, 65495, 16, 8, 65495, 16, 7, 65495, 16, 6, 65495, 16, 5, 65495, 16, 5, 65496, 16, 6, 65496, 16, 7, 65496, 16, 8, 65496, 16, 9, 65496, 16, 10, 65496, 16, 11, 65496, 16)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Introduction_Area" type="Node3D" parent="." unique_id=471062093]
+
+[node name="First_Bridge" parent="Introduction_Area" unique_id=1119761856 instance=ExtResource("2_hmqv5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0, -4)
+metadata/uid = "1866c281-09f6-442e-a74c-a5f2c61c4fdc"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="RotatingBridge_1_Temp_Visual" type="Node3D" parent="Introduction_Area" unique_id=1451634320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -11)
+
+[node name="PressurePlate_one" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=790035545 instance=ExtResource("4_o4xr2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 0, 0)
+weight_to_activate = 9.0
+metadata/uid = "b9407c19-bd71-457f-a172-e4a4b81049ae"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="RotatingBridge_FirstPart" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=36015210 instance=ExtResource("2_hmqv5")]
+transform = Transform3D(-0.17364822, -0.9848077, 1.518081e-08, -0.9848077, 0.17364822, 8.609463e-08, -8.742278e-08, 0, -1, -0.5999994, 0, 0)
+metadata/uid = "00b5272e-dd1f-4b4f-af57-0e5926bd2339"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="RotatingBridge_FirstPart2" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=306658202 instance=ExtResource("2_hmqv5")]
+transform = Transform3D(0.17364825, 0.98480785, -1.0260359e-07, -0.98480785, 0.17364825, 8.609464e-08, 1.0260358e-07, 8.609462e-08, 1, 1.7999992, 0, 0)
+metadata/uid = "78e94624-fcd2-4790-96f1-626fef0faa6c"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=1849037344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, -0.049999967, 0)
+mesh = SubResource("CylinderMesh_4n8n6")
+
+[node name="cairn_fake_wall" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=401662395 instance=ExtResource("4_jbj4s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000004, 0, 1)
+
+[node name="Lever" parent="Introduction_Area/RotatingBridge_1_Temp_Visual" unique_id=1692381032 instance=ExtResource("5_yk837")]
+transform = Transform3D(-1, 0, -8.940697e-08, 0, 1, 0, 8.940697e-08, 0, -1, 0.5999994, 0.8, 0.9000006)
+metadata/lock_uid = true
+metadata/uid = "ef5911f1-1ef0-4255-bc43-c4f9abbe13af"
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="First_Gate" parent="Introduction_Area" unique_id=2077487765 instance=ExtResource("7_3dmpj")]
+transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278474e-07, 18, 0, -11.900001)
+metadata/uid = "8352ce45-8bff-4e15-8e58-def1df6224f3"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="Second_Gate" parent="Introduction_Area" unique_id=1401319513 instance=ExtResource("7_3dmpj")]
+transform = Transform3D(2.5, 0, -1.4210855e-14, 0, 2.5, 0, 1.4210855e-14, 0, 2.5, 10, 0, -17.900002)
+metadata/uid = "32eee836-8444-4855-81d7-6b7c8f06e0ed"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Introduction_Area" unique_id=1148900275 instance=ExtResource("8_7u84l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2, 0, -12)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Introduction_Area/Stonepile_NoPile_ReusableStones" unique_id=1761942797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5500002, 0.5, 7.6293945e-06)
+shape = SubResource("BoxShape3D_4n8n6")
+
+[node name="Stonepile_NoPile_ReusableStones2" parent="Introduction_Area" unique_id=619188563 instance=ExtResource("8_7u84l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 20, 0, -12)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Introduction_Area/Stonepile_NoPile_ReusableStones2" unique_id=1797873854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.299999, 0.5, -1.9073486e-06)
+shape = SubResource("BoxShape3D_havm2")
+
+[node name="Banshee_Rock_Area" type="Node3D" parent="." unique_id=406320476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+
+[node name="Spike_Trap_Gate" parent="Banshee_Rock_Area" unique_id=2052060861 instance=ExtResource("7_3dmpj")]
+transform = Transform3D(-1.0927846e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.0927846e-07, 10, 0, -9.900002)
+metadata/uid = "32eee836-8444-4855-81d7-6b7c8f06e0ed"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="Timed_SpikeTrap2" type="Node3D" parent="Banshee_Rock_Area" unique_id=1599297357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -11)
+
+[node name="SpikeTrap" parent="Banshee_Rock_Area/Timed_SpikeTrap2" unique_id=1447668470 instance=ExtResource("10_fgnvs")]
+trigger_when_in = false
+do_not_save = true
+metadata/uid = "613f3d3a-55ca-401e-804a-dd20c41a2503"
+metadata/lock_uid = true
+metadata/date_generated = "2026-04-09T13:39:19"
+
+[node name="Counter" type="Node" parent="Banshee_Rock_Area/Timed_SpikeTrap2" unique_id=306348112]
+script = ExtResource("11_i7jf0")
+max_count = 1
+metadata/_custom_type_script = "uid://cfmswqnu6u0bl"
+
+[node name="Timer" type="Timer" parent="Banshee_Rock_Area/Timed_SpikeTrap2" unique_id=1870057303]
+wait_time = 3.0
+autostart = true
+
+[node name="Timed_SpikeTrap" type="Node3D" parent="Banshee_Rock_Area" unique_id=1714444948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -9)
+
+[node name="SpikeTrap" parent="Banshee_Rock_Area/Timed_SpikeTrap" unique_id=1388700218 instance=ExtResource("10_fgnvs")]
+trigger_when_in = false
+do_not_save = true
+metadata/uid = "613f3d3a-55ca-401e-804a-dd20c41a2503"
+metadata/lock_uid = true
+metadata/date_generated = "2026-04-09T13:39:19"
+
+[node name="Counter" type="Node" parent="Banshee_Rock_Area/Timed_SpikeTrap" unique_id=1401039183]
+script = ExtResource("11_i7jf0")
+max_count = 1
+metadata/_custom_type_script = "uid://cfmswqnu6u0bl"
+
+[node name="Timer" type="Timer" parent="Banshee_Rock_Area/Timed_SpikeTrap" unique_id=1970550776]
+wait_time = 3.0
+autostart = true
+
+[node name="Second_Rotating_Bridge" type="Node3D" parent="Banshee_Rock_Area" unique_id=1288053025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049999967, -10.6)
+
+[node name="Bridge1_Long_Bridge" parent="Banshee_Rock_Area/Second_Rotating_Bridge" unique_id=65216681 instance=ExtResource("9_au4ji")]
+transform = Transform3D(-4.371139e-08, 0, -1, -0.9848077, 0.17364822, 4.304731e-08, 0.17364822, 0.9848077, -7.590405e-09, 0, 0.049999967, 1.3000011)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banshee_Rock_Area/Second_Rotating_Bridge" unique_id=514197318]
+mesh = SubResource("CylinderMesh_4n8n6")
+skeleton = NodePath("../../../Introduction_Area/RotatingBridge_1_Temp_Visual")
+
+[node name="Second_PressurePlate" parent="Banshee_Rock_Area/Second_Rotating_Bridge" unique_id=1576870809 instance=ExtResource("4_o4xr2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999967, 0)
+weight_to_activate = 8.0
+metadata/uid = "62a7e71f-639f-4eff-bcb7-5f2bab139cb9"
+metadata/lock_uid = true
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="Lever" parent="Banshee_Rock_Area/Second_Rotating_Bridge" unique_id=995806167 instance=ExtResource("5_yk837")]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, 0, 0.049999967, -0.8999996)
+metadata/lock_uid = true
+metadata/uid = "2dac9c59-2952-4c28-9491-ddc4161c3f8b"
+metadata/date_generated = "2026-12-03T18:33:51"
+
+[node name="Stonepile_NoPile_ReusableStones2" parent="Banshee_Rock_Area" unique_id=1547065472 instance=ExtResource("8_7u84l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12, 0.099999964, -9.9)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Banshee_Rock_Area/Stonepile_NoPile_ReusableStones2" unique_id=1335630421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7500095, 0.4, 0.099998474)
+shape = SubResource("BoxShape3D_a25eu")
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Banshee_Rock_Area" unique_id=945308866 instance=ExtResource("8_7u84l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -15, 0, -10)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Banshee_Rock_Area/Stonepile_NoPile_ReusableStones" unique_id=1728306881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 0.5, -0.049999237)
+shape = SubResource("BoxShape3D_2pm5s")
+
+[node name="Banshee_OilLamp_Area" type="Node3D" parent="." unique_id=330093563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -42)
+
+[node name="Third_RotatingBridge_TempVis" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=98255738]
+
+[node name="Lever" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis" unique_id=714006010 instance=ExtResource("5_yk837")]
+transform = Transform3D(-4.371139e-08, 1.0000001, 0, 0, 0, 1.0000001, 1, 4.3711392e-08, 0, 0, 0, -1)
+
+[node name="Long_Bridge" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis" unique_id=2101582320 instance=ExtResource("9_au4ji")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4072733, -9.536743e-07, 0.09618759)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis" unique_id=190357039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049999967, 0)
+mesh = SubResource("CylinderMesh_4n8n6")
+skeleton = NodePath("../../../Introduction_Area/RotatingBridge_1_Temp_Visual")
+
+[node name="Timed_SpikeTrap" type="Node3D" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis" unique_id=960472787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -7)
+
+[node name="SpikeTrap" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap" unique_id=1032654250 instance=ExtResource("10_fgnvs")]
+trigger_when_in = false
+do_not_save = true
+metadata/uid = "613f3d3a-55ca-401e-804a-dd20c41a2503"
+metadata/lock_uid = true
+metadata/date_generated = "2026-04-09T13:39:19"
+
+[node name="Counter" type="Node" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap" unique_id=1936095804]
+script = ExtResource("11_i7jf0")
+max_count = 1
+metadata/_custom_type_script = "uid://cfmswqnu6u0bl"
+
+[node name="Timer" type="Timer" parent="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap" unique_id=1581228221]
+wait_time = 3.0
+autostart = true
+
+[node name="Other_Bridge" parent="Banshee_OilLamp_Area" unique_id=535650649 instance=ExtResource("2_hmqv5")]
+transform = Transform3D(-4.371139e-08, 0, 1, -0.9848077, 0.17364822, -4.3047315e-08, -0.17364822, -0.9848077, -7.590405e-09, 11.023224, 0.010096177, -2.0450363)
+
+[node name="Temp_EmptyProjector" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=125027887]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7, 0.90000004, -9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_EmptyProjector" unique_id=207494066]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 2.3841858e-07)
+mesh = SubResource("BoxMesh_i7jf0")
+
+[node name="Temp_EmptyProjector2" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=1241631052]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0.90000004, -13)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_EmptyProjector2" unique_id=2054839704]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_i7jf0")
+
+[node name="Temp_BurnableDoor" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=861366240]
+transform = Transform3D(1.9000001, 0, 0, 0, 1.8144, 0, 0, 0, 0.216, 9, 0.8999996, -12)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_BurnableDoor" unique_id=1130593297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999994, 0, 0, 0.19999695)
+mesh = SubResource("BoxMesh_fgnvs")
+
+[node name="Oil_Urn" parent="Banshee_OilLamp_Area" unique_id=1376443271 instance=ExtResource("12_i7jf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.599684, 0.4032659, -10.777126)
+
+[node name="Temp_OilLamp_Visual" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=712911438]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -11, 0.3, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_OilLamp_Visual" unique_id=751740782]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
+mesh = SubResource("SphereMesh_i7jf0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_OilLamp_Visual" unique_id=187641777]
+transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
+mesh = SubResource("BoxMesh_hyik0")
+
+[node name="Temp_OilLamp_Visual2" type="Node3D" parent="Banshee_OilLamp_Area" unique_id=963151544]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 11, 0.3, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_OilLamp_Visual2" unique_id=429531088]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0.20000005, 0)
+mesh = SubResource("SphereMesh_i7jf0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Banshee_OilLamp_Area/Temp_OilLamp_Visual2" unique_id=998305405]
+transform = Transform3D(0.060621776, -0.035, 0, 0.035, 0.060621776, 0, 0, 0, 0.07, 0.20882273, 0.36227107, 0)
+mesh = SubResource("BoxMesh_hyik0")
+
+[node name="Spinning_Bridge_Area" type="Node3D" parent="." unique_id=1851582830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -58)
+
+[node name="Gate_Chain" parent="Spinning_Bridge_Area" unique_id=691524357 instance=ExtResource("13_f0ams")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -9)
+
+[node name="Non_Stop_SpinningBridge" type="Node3D" parent="Spinning_Bridge_Area" unique_id=1327230263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.049999967, -9)
+
+[node name="Long_Bridge" parent="Spinning_Bridge_Area/Non_Stop_SpinningBridge" unique_id=2029240429 instance=ExtResource("9_au4ji")]
+transform = Transform3D(-4.371139e-08, 0, -1, -0.9848077, 0.17364822, 4.3047315e-08, 0.17364822, 0.9848077, -7.590405e-09, 0, 0.049999967, 1.4000015)
+
+[node name="Long_Bridge2" parent="Spinning_Bridge_Area/Non_Stop_SpinningBridge" unique_id=434999336 instance=ExtResource("9_au4ji")]
+transform = Transform3D(0.17364821, 0.98480767, -1.3872457e-07, -0.9848078, 0.17364824, 4.304732e-08, 6.648261e-08, 1.2914194e-07, 1.0000001, 1.3999996, 0.049999967, -0.099998474)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Spinning_Bridge_Area/Non_Stop_SpinningBridge" unique_id=1896570125]
+mesh = SubResource("CylinderMesh_4n8n6")
+skeleton = NodePath("../../../Introduction_Area/RotatingBridge_1_Temp_Visual")
+
+[node name="Button" parent="Spinning_Bridge_Area" unique_id=1164325605 instance=ExtResource("13_hyik0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1, 0.8, 0.14389801)
+
+[node name="cairn_fake_wall" parent="Spinning_Bridge_Area" unique_id=145328145 instance=ExtResource("4_jbj4s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Stonepile_NoPile_ReusableStones" parent="Spinning_Bridge_Area" unique_id=991192508 instance=ExtResource("8_7u84l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11, 0, -9)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Spinning_Bridge_Area/Stonepile_NoPile_ReusableStones" unique_id=1124769205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 0.5, 0.15000153)
+shape = SubResource("BoxShape3D_pwipc")
+
+[node name="RockGate" parent="Spinning_Bridge_Area" unique_id=1145544998 instance=ExtResource("15_nt7aj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -9)
+
+[node name="cairn_fake_wall2" parent="Spinning_Bridge_Area" unique_id=1525683680 instance=ExtResource("4_jbj4s")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 0, -9)
+
+[node name="Final_Button" parent="Spinning_Bridge_Area" unique_id=1889810464 instance=ExtResource("13_hyik0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.8, 0.8, -9)
+
+[connection signal="on_change" from="Introduction_Area/RotatingBridge_1_Temp_Visual/PressurePlate_one" to="Introduction_Area/First_Gate" method="open_gate"]
+[connection signal="on_activated" from="Banshee_Rock_Area/Timed_SpikeTrap2/Counter" to="Banshee_Rock_Area/Timed_SpikeTrap2/SpikeTrap" method="activate"]
+[connection signal="on_deactivated" from="Banshee_Rock_Area/Timed_SpikeTrap2/Counter" to="Banshee_Rock_Area/Timed_SpikeTrap2/SpikeTrap" method="deactivate"]
+[connection signal="timeout" from="Banshee_Rock_Area/Timed_SpikeTrap2/Timer" to="Banshee_Rock_Area/Timed_SpikeTrap2/Counter" method="add_count_no_sig"]
+[connection signal="on_activated" from="Banshee_Rock_Area/Timed_SpikeTrap/Counter" to="Banshee_Rock_Area/Timed_SpikeTrap/SpikeTrap" method="activate"]
+[connection signal="on_deactivated" from="Banshee_Rock_Area/Timed_SpikeTrap/Counter" to="Banshee_Rock_Area/Timed_SpikeTrap/SpikeTrap" method="deactivate"]
+[connection signal="timeout" from="Banshee_Rock_Area/Timed_SpikeTrap/Timer" to="Banshee_Rock_Area/Timed_SpikeTrap/Counter" method="add_count_no_sig"]
+[connection signal="on_change" from="Banshee_Rock_Area/Second_Rotating_Bridge/Second_PressurePlate" to="Banshee_Rock_Area/Spike_Trap_Gate" method="open_gate"]
+[connection signal="on_activated" from="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/Counter" to="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/SpikeTrap" method="activate"]
+[connection signal="on_deactivated" from="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/Counter" to="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/SpikeTrap" method="deactivate"]
+[connection signal="timeout" from="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/Timer" to="Banshee_OilLamp_Area/Third_RotatingBridge_TempVis/Timed_SpikeTrap/Counter" method="add_count_no_sig"]
+[connection signal="on_change" from="Spinning_Bridge_Area/Gate_Chain" to="Spinning_Bridge_Area/RockGate" method="open_gate"]
